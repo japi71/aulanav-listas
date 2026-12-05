@@ -1,0 +1,39 @@
+# aula.list · Lista remota de AulaNav
+# Repositorio: https://github.com/japi71/aulanav-listas
+#
+# Cada equipo descarga este archivo al arrancar y cada 30 minutos.
+# Si un día falla la red, sigue usando la última copia descargada.
+# Para que llegue ya a un equipo: sudo aulanav-admin actualizar
+#
+# Estas reglas se suman a las listas que AulaNav trae incluidas
+# (IA, dominio .ai, juegos y redes sociales).
+#
+# Una regla por línea. Las líneas que empiezan por # no cuentan.
+#
+#   ejemplo.com          ejemplo.com y todos sus subdominios (www., m., ...)
+#   youtube.com/shorts   solo esa ruta: el resto de YouTube sigue abierto
+#   .ai                  un dominio de primer nivel completo
+#   palabra:casino       cualquier dominio que contenga «casino»
+#   ruta:unblocked       cualquier dirección que contenga «unblocked»
+#   !ejemplo.com         excepción: se permite aunque otra regla la bloquee
+#
+# La excepción gana siempre. Si una web educativa cae por llevar «game»
+# en el nombre, no quites la palabra: añade aquí la web con ! delante.
+#
+# ¿Se bloquea una web, y con qué regla? En un equipo: aulanav-admin probar chatgpt.com
+#
+# Para activar un ejemplo, borra el # del principio de su línea.
+
+
+# ---------- Bloquear ----------
+
+# youtube.com/shorts
+# kahoot.it
+# palabra:casino
+# ruta:unblocked
+
+
+# ---------- Permitir (excepciones) ----------
+
+# Web educativa con «game» en el nombre:
+# !gamestolearnenglish.com
