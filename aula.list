@@ -1,39 +1,342 @@
-# aula.list · Lista remota de AulaNav
-# Repositorio: https://github.com/japi71/aulanav-listas
-#
-# Cada equipo descarga este archivo al arrancar y cada 30 minutos.
-# Si un día falla la red, sigue usando la última copia descargada.
-# Para que llegue ya a un equipo: sudo aulanav-admin actualizar
-#
-# Estas reglas se suman a las listas que AulaNav trae incluidas
-# (IA, dominio .ai, juegos y redes sociales).
-#
-# Una regla por línea. Las líneas que empiezan por # no cuentan.
-#
-#   ejemplo.com          ejemplo.com y todos sus subdominios (www., m., ...)
-#   youtube.com/shorts   solo esa ruta: el resto de YouTube sigue abierto
-#   .ai                  un dominio de primer nivel completo
-#   palabra:casino       cualquier dominio que contenga «casino»
-#   ruta:unblocked       cualquier dirección que contenga «unblocked»
-#   !ejemplo.com         excepción: se permite aunque otra regla la bloquee
-#
-# La excepción gana siempre. Si una web educativa cae por llevar «game»
-# en el nombre, no quites la palabra: añade aquí la web con ! delante.
-#
-# ¿Se bloquea una web, y con qué regla? En un equipo: aulanav-admin probar chatgpt.com
-#
-# Para activar un ejemplo, borra el # del principio de su línea.
+# ======================================================================
+#  AulaNav · Lista del aula (lista remota)
+#  Una regla por línea:
+#    ejemplo.com         bloquea el dominio y sus subdominios
+#    ejemplo.com/ruta    bloquea solo esa ruta
+#    .ai                 bloquea un dominio de primer nivel entero
+#    palabra:texto       cualquier dominio que contenga «texto»
+#    ruta:texto          cualquier dirección que contenga «texto»
+#    !ejemplo.com        EXCEPCIÓN: permite aunque otra regla bloquee
+#  Ojo: borrar una línea aquí NO la desbloquea si también viene en el
+#  paquete de AulaNav. Para desbloquear, añade «!web» en el apartado final.
+# ======================================================================
 
+# ######################################################################
+# INTELIGENCIA ARTIFICIAL
+# ######################################################################
+@categoria Inteligencia artificial
+# --- Palabras en el nombre del dominio (pillan clones y webs nuevas) ---
+palabra:gpt
+palabra:openai
+palabra:deepseek
+palabra:perplexity
+palabra:midjourney
+palabra:aichat
+palabra:chatai
 
-# ---------- Bloquear ----------
+# --- OpenAI ---
+chatgpt.com
+openai.com
+sora.com
+oaiusercontent.com
 
-# youtube.com/shorts
-# kahoot.it
-# palabra:casino
-# ruta:unblocked
+# --- Anthropic ---
+claude.ai
+claude.com
+anthropic.com
 
+# --- Google ---
+gemini.google.com
+gemini.google
+bard.google.com
+aistudio.google.com
+makersuite.google.com
+notebooklm.google.com
+notebooklm.google
+labs.google
+labs.google.com
+socratic.org
 
-# ---------- Permitir (excepciones) ----------
+# --- Microsoft ---
+copilot.microsoft.com
+copilot.cloud.microsoft
+m365copilot.com
+designer.microsoft.com
+sydney.bing.com
+bing.com/chat
+bing.com/copilotsearch
+bing.com/images/create
+github.com/copilot
 
-# Web educativa con «game» en el nombre:
-# !gamestolearnenglish.com
+# --- Meta, xAI ---
+meta.ai
+grok.com
+x.ai
+
+# --- Asistentes chinos y otros ---
+kimi.com
+kimi.ai
+moonshot.cn
+moonshot.ai
+qwen.ai
+qwenlm.ai
+tongyi.aliyun.com
+tongyi.com
+qianwen.com
+doubao.com
+cici.com
+chatglm.cn
+z.ai
+bigmodel.cn
+yiyan.baidu.com
+yuanbao.tencent.com
+minimax.io
+hailuoai.com
+hailuoai.video
+manus.im
+mistral.ai
+poe.com
+character.ai
+c.ai
+you.com
+phind.com
+pi.ai
+inflection.ai
+lmarena.ai
+lmsys.org
+openrouter.ai
+duck.ai
+duckduckgo.com/chat
+duckduckgo.com/aichat
+search.brave.com/ask
+ecosia.org/chat
+kagi.com/assistant
+huggingface.co/chat
+huggingface.co/spaces
+hf.co/chat
+deepai.org
+talkai.info
+chatsonic.com
+writesonic.com
+jasper.ai
+copy.ai
+rytr.me
+monica.im
+getmerlin.in
+sider.ai
+chatpdf.com
+gauthmath.com
+gauth.com
+studyx.ai
+mathgptpro.com
+genspark.ai
+felo.ai
+iask.ai
+andisearch.com
+
+# --- Presentaciones, código y agentes con IA ---
+gamma.app
+tome.app
+beautiful.ai
+napkin.ai
+bolt.new
+lovable.dev
+v0.dev
+v0.app
+blackbox.ai
+windsurf.com
+codeium.com
+
+# --- Imagen, vídeo, voz y música generadas ---
+leonardo.ai
+ideogram.ai
+runwayml.com
+pika.art
+lumalabs.ai
+krea.ai
+playground.com
+stability.ai
+craiyon.com
+nightcafe.studio
+firefly.adobe.com
+suno.com
+suno.ai
+udio.com
+elevenlabs.io
+heygen.com
+synthesia.io
+
+# ######################################################################
+# DOMINIO .AI COMPLETO
+# ######################################################################
+@categoria Inteligencia artificial
+.ai
+
+# ######################################################################
+# JUEGOS
+# ######################################################################
+@categoria Juegos
+# --- Palabras en el nombre del dominio ---
+palabra:game
+palabra:gaming
+palabra:juego
+palabra:jogo
+palabra:jeux
+palabra:poki
+palabra:friv
+palabra:arcade
+palabra:iogames
+palabra:unblocked
+
+# --- Palabras en la ruta (juegos alojados en Google Sites, GitHub Pages...) ---
+ruta:unblocked
+
+# --- Portales de minijuegos ---
+y8.com
+miniclip.com
+kongregate.com
+armorgames.com
+newgrounds.com
+itch.io
+kizi.com
+kiz10.com
+agame.com
+gamedistribution.com
+gamepix.com
+silvergames.com
+lagged.com
+coolmathgames.com
+addictinggames.com
+paisdelosjuegos.es
+isladejuegos.com
+1001juegos.com
+juegosjuegos.com
+abcya.com
+mathplayground.com
+geoguessr.com
+nytimes.com/games
+google.com/fbx
+classic.minecraft.net
+chromedino.com
+
+# --- Juegos .io ---
+krunker.io
+slither.io
+agar.io
+diep.io
+moomoo.io
+shellshock.io
+smashkarts.io
+zombsroyale.io
+bonk.io
+skribbl.io
+gartic.io
+gartic.com
+1v1.lol
+paper-io.com
+hole-io.com
+venge.io
+survev.io
+voxiom.io
+
+# --- Tiendas, plataformas y juego en la nube ---
+roblox.com
+rbxcdn.com
+steampowered.com
+steamcommunity.com
+epicgames.com
+gog.com
+battle.net
+ea.com
+ubisoft.com
+riotgames.com
+leagueoflegends.com
+fortnite.com
+xbox.com/play
+play.geforcenow.com
+luna.amazon.com
+now.gg
+nowgg.me
+
+# --- Deportes: resultados, estadísticas y juegos deportivos ---
+copero.com.ar
+
+# --- Ajedrez (quita la almohadilla si también quieres bloquearlo) ---
+# chess.com
+# lichess.org
+
+# ######################################################################
+# REDES SOCIALES
+# ######################################################################
+@categoria Redes sociales
+tiktok.com
+tiktokv.com
+instagram.com
+facebook.com
+fb.com
+messenger.com
+x.com
+twitter.com
+threads.net
+threads.com
+bsky.app
+snapchat.com
+twitch.tv
+kick.com
+discord.com
+discord.gg
+discordapp.com
+bereal.com
+tumblr.com
+vk.com
+likee.video
+
+# --- Opcionales (quita la almohadilla para bloquearlas también) ---
+# reddit.com
+# pinterest.com
+# pinterest.es
+# web.whatsapp.com
+# web.telegram.org
+
+# ######################################################################
+# PROXYS Y VPN (desactivado: quita la # de cada línea para activarlo)
+# ######################################################################
+@categoria Proxys y VPN
+# palabra:proxy
+# palabra:unblock
+# palabra:vpn
+# translate.goog
+# croxyproxy.com
+# croxyproxy.rocks
+# croxy.network
+# croxy.org
+# proxysite.com
+# proxyium.com
+# blockaway.net
+# kproxy.com
+# hide.me
+# hidester.com
+# hidemyass.com
+# 4everproxy.com
+# whoer.net
+# vpnbook.com
+# browserling.com
+
+# ######################################################################
+# TRADUCTORES Y PARAFRASEADORES (desactivado: quita la # para activarlo)
+# ######################################################################
+@categoria Traductores y parafraseadores
+# deepl.com
+# translate.google.com
+# translate.google.es
+# bing.com/translator
+# reverso.net
+# quillbot.com
+# grammarly.com
+# wordtune.com
+# paraphraser.io
+# scribbr.com/paraphrasing-tool
+# scribbr.es/parafraseador
+# palabra:parafras
+# palabra:paraphras
+
+# ######################################################################
+# MIS BLOQUEOS (añade aquí las webs nuevas)
+# ######################################################################
+@categoria Lista del profesor
+# ejemplo.com
+
+# ######################################################################
+# EXCEPCIONES (webs que quieres permitir aunque otra regla las bloquee)
+# ######################################################################
+# !eslgamesplus.com
